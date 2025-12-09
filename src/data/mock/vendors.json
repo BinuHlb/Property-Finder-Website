@@ -1,0 +1,111 @@
+[
+  {
+    "id": "vendor-001",
+    "name": "ABC Plumbing Services",
+    "contactInfo": {
+      "email": "info@abcplumbing.com",
+      "phone": "+1-555-2001",
+      "address": "123 Service Street, New York, NY 10001"
+    },
+    "services": ["plumbing", "drain_cleaning", "water_heater_repair"],
+    "rating": 4.5,
+    "notes": "Reliable and fast service. Good pricing."
+  },
+  {
+    "id": "vendor-002",
+    "name": "Cool Air HVAC",
+    "contactInfo": {
+      "email": "service@coolairhvac.com",
+      "phone": "+1-555-2002",
+      "address": "456 Climate Avenue, New York, NY 10002"
+    },
+    "services": ["hvac", "air_conditioning", "heating", "duct_cleaning"],
+    "rating": 4.8,
+    "notes": "Excellent HVAC specialists. Available 24/7 for emergencies."
+  },
+  {
+    "id": "vendor-003",
+    "name": "Appliance Repair Pro",
+    "contactInfo": {
+      "email": "repair@appliancepro.com",
+      "phone": "+1-555-2003",
+      "address": "789 Fix It Road, New York, NY 10003"
+    },
+    "services": ["appliance", "dishwasher", "refrigerator", "washer_dryer"],
+    "rating": 4.3,
+    "notes": "Quick response time. Good warranty on repairs."
+  },
+  {
+    "id": "vendor-004",
+    "name": "Safe Electric Co",
+    "contactInfo": {
+      "email": "info@safeelectric.com",
+      "phone": "+1-555-2004",
+      "address": "321 Power Lane, New York, NY 10004"
+    },
+    "services": ["electrical", "wiring", "outlet_repair", "panel_upgrade"],
+    "rating": 4.7,
+    "notes": "Licensed and insured. Very professional."
+  },
+  {
+    "id": "vendor-005",
+    "name": "Window Works",
+    "contactInfo": {
+      "email": "service@windowworks.com",
+      "phone": "+1-555-2005",
+      "address": "654 Glass Street, New York, NY 10005"
+    },
+    "services": ["structural", "window_repair", "window_replacement", "door_repair"],
+    "rating": 4.2,
+    "notes": "Good quality work. Reasonable prices."
+  },
+  {
+    "id": "vendor-006",
+    "name": "Elevator Experts",
+    "contactInfo": {
+      "email": "emergency@elevatorexperts.com",
+      "phone": "+1-555-2006",
+      "address": "987 Lift Boulevard, New York, NY 10006"
+    },
+    "services": ["elevator", "elevator_maintenance", "elevator_repair"],
+    "rating": 4.9,
+    "notes": "Specialized elevator service. Emergency response available."
+  },
+  {
+    "id": "vendor-007",
+    "name": "Sparkle Clean Services",
+    "contactInfo": {
+      "email": "info@sparkleclean.com",
+      "phone": "+1-555-2007",
+      "address": "147 Clean Avenue, New York, NY 10007"
+    },
+    "services": ["cleaning", "deep_cleaning", "move_in_cleaning", "move_out_cleaning"],
+    "rating": 4.6,
+    "notes": "Thorough cleaning service. Great for move-in/out."
+  },
+  {
+    "id": "vendor-008",
+    "name": "Perfect Paint Co",
+    "contactInfo": {
+      "email": "paint@perfectpaint.com",
+      "phone": "+1-555-2008",
+      "address": "258 Color Street, New York, NY 10008"
+    },
+    "services": ["painting", "touch_up", "full_repaint", "interior_painting"],
+    "rating": 4.4,
+    "notes": "Quality paint work. Clean and professional."
+  },
+  {
+    "id": "vendor-009",
+    "name": "Eco Pest Control",
+    "contactInfo": {
+      "email": "service@ecopest.com",
+      "phone": "+1-555-2009",
+      "address": "369 Bug Free Road, New York, NY 10009"
+    },
+    "services": ["pest_control", "extermination", "preventive_treatment"],
+    "rating": 4.5,
+    "notes": "Eco-friendly pest control solutions. Effective treatments."
+  }
+]
+

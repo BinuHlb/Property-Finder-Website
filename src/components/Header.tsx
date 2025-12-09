@@ -1,141 +1,171 @@
-import { Menu, X, User, SlidersHorizontal, Moon, Sun } from "lucide-react";
+import { Menu, X, Moon, Sun, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTheme } from "../contexts/ThemeContext";
+import { useAuth } from "../contexts/AuthContext";
+import { Button } from "./ui/button";
+import { cn } from "./ui/utils";
 
 interface HeaderProps {
-  darkMode: boolean;
+  showLogout?: boolean;
+  onLogout?: () => void;
   onToggleDarkMode: () => void;
 }
 
-export function Header({ darkMode, onToggleDarkMode }: HeaderProps) {
+export function Header({ showLogout = false, onLogout, onToggleDarkMode }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+  const { isAuthenticated, userType } = useAuth();
+
+  const homePath =
+    !isAuthenticated ? "/" : userType === "manager" ? "/manager/dashboard" : "/tenant/dashboard";
 
   return (
-    <header className={`backdrop-blur-md border-b sticky top-0 z-50 transition-colors duration-300 ${
-      darkMode 
-        ? 'bg-slate-900/90 border-slate-700' 
-        : 'bg-white/80 border-gray-100'
-    }`}>
+    <header className="backdrop-blur-md border-b border-border bg-background/80 sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
           <div className="flex items-center gap-8">
-            <span className={`text-xl transition-colors duration-300 ${
-              darkMode ? 'text-white' : 'text-gray-900'
-            }`}>praszo</span>
+            <button
+              type="button"
+              onClick={() => navigate(homePath)}
+              className="text-xl font-semibold text-foreground hover:text-foreground/80 transition-colors"
+              aria-label="Go to home"
+            >
+              Ari
+            </button>
             
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-6">
-              <button className={`text-sm transition-colors flex items-center gap-1 ${
-                darkMode 
-                  ? 'text-gray-300 hover:text-white' 
-                  : 'text-gray-900 hover:text-gray-600'
-              }`}>
+              <Button
+                variant="ghost"
+                className="text-sm"
+                onClick={() => navigate('/')}
+              >
                 Properties
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
-              </button>
+              </Button>
             </nav>
           </div>
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <button className={`px-5 py-2 text-sm transition-colors ${
-              darkMode 
-                ? 'text-gray-300 hover:text-white' 
-                : 'text-gray-700 hover:text-gray-900'
-            }`}>
-              Login
-            </button>
-            <button className={`px-5 py-2 text-sm transition-colors ${
-              darkMode 
-                ? 'text-gray-300 hover:text-white' 
-                : 'text-gray-700 hover:text-gray-900'
-            }`}>
-              Signup
-            </button>
-            <button className={`p-2 transition-colors ${
-              darkMode 
-                ? 'text-gray-300 hover:text-white' 
-                : 'text-gray-700 hover:text-gray-900'
-            }`}>
-              <SlidersHorizontal className="w-5 h-5" />
-            </button>
+            {showLogout ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onLogout}
+                className="flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </Button>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => navigate('/login')}
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => navigate('/login')}
+                >
+                  Signup
+                </Button>
+              </>
+            )}
             
-            {/* Dark Mode Toggle */}
-            <button
+            {/* Theme Toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={onToggleDarkMode}
-              className={`p-2 rounded-lg transition-all duration-300 ${
-                darkMode 
-                  ? 'bg-slate-800 text-yellow-300 hover:bg-slate-700' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-              aria-label="Toggle dark mode"
+              aria-label="Toggle theme"
             >
-              {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-            {/* Mobile Dark Mode Toggle */}
-            <button
+            {/* Mobile Theme Toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={onToggleDarkMode}
-              className={`p-2 rounded-lg transition-all duration-300 ${
-                darkMode 
-                  ? 'bg-slate-800 text-yellow-300' 
-                  : 'bg-gray-100 text-gray-700'
-              }`}
-              aria-label="Toggle dark mode"
+              aria-label="Toggle theme"
             >
-              {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </Button>
             
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 transition-colors ${
-                darkMode ? 'text-gray-300' : 'text-gray-700'
-              }`}
             >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </Button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className={`md:hidden border-t py-4 transition-colors duration-300 ${
-            darkMode ? 'border-slate-700' : 'border-gray-100'
-          }`}>
+          <div className="md:hidden border-t border-border py-4">
             <nav className="flex flex-col gap-4">
-              <button className={`text-left transition-colors py-2 ${
-                darkMode 
-                  ? 'text-gray-300 hover:text-white' 
-                  : 'text-gray-700 hover:text-gray-900'
-              }`}>
+              <Button
+                variant="ghost"
+                className="justify-start"
+                onClick={() => {
+                  navigate('/');
+                  setMobileMenuOpen(false);
+                }}
+              >
                 Properties
-              </button>
-              <div className={`flex flex-col gap-3 pt-4 border-t ${
-                darkMode ? 'border-slate-700' : 'border-gray-100'
-              }`}>
-                <button className={`px-5 py-2 transition-colors text-left ${
-                  darkMode 
-                    ? 'text-gray-300 hover:text-white' 
-                    : 'text-gray-700 hover:text-gray-900'
-                }`}>
-                  Login
-                </button>
-                <button className={`px-5 py-2 transition-colors text-left ${
-                  darkMode 
-                    ? 'text-gray-300 hover:text-white' 
-                    : 'text-gray-700 hover:text-gray-900'
-                }`}>
-                  Signup
-                </button>
+              </Button>
+              <div className="flex flex-col gap-3 pt-4 border-t border-border">
+                {showLogout ? (
+                  <Button
+                    variant="outline"
+                    className="justify-start"
+                    onClick={() => {
+                      onLogout?.();
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </Button>
+                ) : (
+                  <>
+                    <Button
+                      variant="ghost"
+                      className="justify-start"
+                      onClick={() => {
+                        navigate('/login');
+                        setMobileMenuOpen(false);
+                      }}
+                    >
+                      Login
+                    </Button>
+                    <Button
+                      variant="default"
+                      className="justify-start"
+                      onClick={() => {
+                        navigate('/login');
+                        setMobileMenuOpen(false);
+                      }}
+                    >
+                      Signup
+                    </Button>
+                  </>
+                )}
               </div>
             </nav>
           </div>

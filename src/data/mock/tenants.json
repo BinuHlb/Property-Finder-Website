@@ -1,0 +1,317 @@
+[
+  {
+    "id": "tenant-001",
+    "name": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "fullName": "John Doe"
+    },
+    "contactInfo": {
+      "email": "john.doe@email.com",
+      "phone": "+1-555-0101",
+      "alternatePhone": "+1-555-0102"
+    },
+    "address": {
+      "street": "123 Main Street",
+      "city": "New York",
+      "state": "NY",
+      "zipCode": "10001"
+    },
+    "currentPropertyId": "prop-001",
+    "leaseStartDate": "2024-01-01",
+    "leaseEndDate": "2024-12-31",
+    "totalPaid": 3800,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Jane Doe",
+      "relationship": "Spouse",
+      "phone": "+1-555-0103"
+    },
+    "employmentInfo": {
+      "employer": "Tech Corp",
+      "position": "Software Engineer",
+      "monthlyIncome": 8000
+    },
+    "createdAt": "2023-12-01T00:00:00Z",
+    "updatedAt": "2024-01-15T00:00:00Z",
+    "notes": "Excellent tenant, always pays on time"
+  },
+  {
+    "id": "tenant-002",
+    "name": {
+      "firstName": "Sarah",
+      "lastName": "Smith",
+      "fullName": "Sarah Smith"
+    },
+    "contactInfo": {
+      "email": "sarah.smith@email.com",
+      "phone": "+1-555-0201"
+    },
+    "address": {
+      "street": "456 Park Avenue",
+      "city": "New York",
+      "state": "NY",
+      "zipCode": "10022"
+    },
+    "currentPropertyId": "prop-005",
+    "leaseStartDate": "2023-06-01",
+    "leaseEndDate": "2024-05-31",
+    "totalPaid": 84000,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Michael Smith",
+      "relationship": "Brother",
+      "phone": "+1-555-0202"
+    },
+    "employmentInfo": {
+      "employer": "Finance Group",
+      "position": "Investment Banker",
+      "monthlyIncome": 15000
+    },
+    "createdAt": "2023-05-15T00:00:00Z",
+    "updatedAt": "2024-01-05T00:00:00Z",
+    "notes": "High-income tenant, very reliable"
+  },
+  {
+    "id": "tenant-003",
+    "name": {
+      "firstName": "Michael",
+      "lastName": "Johnson",
+      "fullName": "Michael Johnson"
+    },
+    "contactInfo": {
+      "email": "michael.j@email.com",
+      "phone": "+1-555-0301"
+    },
+    "address": {
+      "street": "667 Luxury Drive",
+      "city": "Miami",
+      "state": "FL",
+      "zipCode": "33139"
+    },
+    "currentPropertyId": "prop-008",
+    "leaseStartDate": "2023-09-01",
+    "leaseEndDate": "2024-08-31",
+    "totalPaid": 27500,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Lisa Johnson",
+      "relationship": "Sister",
+      "phone": "+1-555-0302"
+    },
+    "employmentInfo": {
+      "employer": "Real Estate Co",
+      "position": "Real Estate Agent",
+      "monthlyIncome": 10000
+    },
+    "createdAt": "2023-08-20T00:00:00Z",
+    "updatedAt": "2024-01-09T00:00:00Z",
+    "notes": "Works in real estate, understands property management"
+  },
+  {
+    "id": "tenant-004",
+    "name": {
+      "firstName": "Emily",
+      "lastName": "Williams",
+      "fullName": "Emily Williams"
+    },
+    "contactInfo": {
+      "email": "emily.w@email.com",
+      "phone": "+1-555-0401"
+    },
+    "address": {
+      "street": "321 Harbor View",
+      "city": "San Diego",
+      "state": "CA",
+      "zipCode": "92101"
+    },
+    "currentPropertyId": "prop-013",
+    "leaseStartDate": "2023-08-01",
+    "leaseEndDate": "2024-07-31",
+    "totalPaid": 25200,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "David Williams",
+      "relationship": "Father",
+      "phone": "+1-555-0402"
+    },
+    "employmentInfo": {
+      "employer": "Healthcare Systems",
+      "position": "Nurse Practitioner",
+      "monthlyIncome": 7500
+    },
+    "createdAt": "2023-07-15T00:00:00Z",
+    "updatedAt": "2024-01-04T00:00:00Z",
+    "notes": "Very clean and respectful tenant"
+  },
+  {
+    "id": "tenant-005",
+    "name": {
+      "firstName": "David",
+      "lastName": "Brown",
+      "fullName": "David Brown"
+    },
+    "contactInfo": {
+      "email": "david.brown@email.com",
+      "phone": "+1-555-0501"
+    },
+    "address": {
+      "street": "333 Residential Road",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zipCode": "85001"
+    },
+    "currentPropertyId": "prop-018",
+    "leaseStartDate": "2023-07-01",
+    "leaseEndDate": "2024-06-30",
+    "totalPaid": 14400,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Amy Brown",
+      "relationship": "Wife",
+      "phone": "+1-555-0502"
+    },
+    "employmentInfo": {
+      "employer": "Education Services",
+      "position": "Teacher",
+      "monthlyIncome": 5500
+    },
+    "createdAt": "2023-06-20T00:00:00Z",
+    "updatedAt": "2024-01-02T00:00:00Z",
+    "notes": "Family with two children, very stable"
+  },
+  {
+    "id": "tenant-006",
+    "name": {
+      "firstName": "Jessica",
+      "lastName": "Davis",
+      "fullName": "Jessica Davis"
+    },
+    "contactInfo": {
+      "email": "jessica.d@email.com",
+      "phone": "+1-555-0601"
+    },
+    "address": {
+      "street": "777 Skyline Boulevard",
+      "city": "Las Vegas",
+      "state": "NV",
+      "zipCode": "89101"
+    },
+    "currentPropertyId": "prop-020",
+    "leaseStartDate": "2023-06-01",
+    "leaseEndDate": "2024-05-31",
+    "totalPaid": 51000,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Robert Davis",
+      "relationship": "Husband",
+      "phone": "+1-555-0602"
+    },
+    "employmentInfo": {
+      "employer": "Entertainment Corp",
+      "position": "Event Manager",
+      "monthlyIncome": 12000
+    },
+    "createdAt": "2023-05-25T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z",
+    "notes": "High-profile tenant, requires discretion"
+  },
+  {
+    "id": "tenant-007",
+    "name": {
+      "firstName": "Robert",
+      "lastName": "Miller",
+      "fullName": "Robert Miller"
+    },
+    "contactInfo": {
+      "email": "robert.m@email.com",
+      "phone": "+1-555-0701"
+    },
+    "currentPropertyId": null,
+    "totalPaid": 0,
+    "outstandingBalance": 0,
+    "employmentInfo": {
+      "employer": "Startup Inc",
+      "position": "Product Manager",
+      "monthlyIncome": 9000
+    },
+    "createdAt": "2024-01-10T00:00:00Z",
+    "updatedAt": "2024-01-10T00:00:00Z",
+    "notes": "Looking for 2BR apartment, budget up to $3000"
+  },
+  {
+    "id": "tenant-008",
+    "name": {
+      "firstName": "Amanda",
+      "lastName": "Wilson",
+      "fullName": "Amanda Wilson"
+    },
+    "contactInfo": {
+      "email": "amanda.w@email.com",
+      "phone": "+1-555-0801"
+    },
+    "currentPropertyId": null,
+    "totalPaid": 0,
+    "outstandingBalance": 0,
+    "employmentInfo": {
+      "employer": "Marketing Agency",
+      "position": "Marketing Director",
+      "monthlyIncome": 8500
+    },
+    "createdAt": "2024-01-12T00:00:00Z",
+    "updatedAt": "2024-01-12T00:00:00Z",
+    "notes": "Interested in studio or 1BR, prefers furnished"
+  },
+  {
+    "id": "tenant-009",
+    "name": {
+      "firstName": "Christopher",
+      "lastName": "Moore",
+      "fullName": "Christopher Moore"
+    },
+    "contactInfo": {
+      "email": "chris.moore@email.com",
+      "phone": "+1-555-0901"
+    },
+    "currentPropertyId": null,
+    "totalPaid": 0,
+    "outstandingBalance": 0,
+    "emergencyContact": {
+      "name": "Patricia Moore",
+      "relationship": "Mother",
+      "phone": "+1-555-0902"
+    },
+    "employmentInfo": {
+      "employer": "Tech Startup",
+      "position": "Software Developer",
+      "monthlyIncome": 7000
+    },
+    "createdAt": "2024-01-15T00:00:00Z",
+    "updatedAt": "2024-01-15T00:00:00Z",
+    "notes": "Recent graduate, first-time renter"
+  },
+  {
+    "id": "tenant-010",
+    "name": {
+      "firstName": "Lisa",
+      "lastName": "Taylor",
+      "fullName": "Lisa Taylor"
+    },
+    "contactInfo": {
+      "email": "lisa.taylor@email.com",
+      "phone": "+1-555-1001"
+    },
+    "currentPropertyId": null,
+    "totalPaid": 0,
+    "outstandingBalance": 0,
+    "employmentInfo": {
+      "employer": "Consulting Firm",
+      "position": "Business Consultant",
+      "monthlyIncome": 11000
+    },
+    "createdAt": "2024-01-18T00:00:00Z",
+    "updatedAt": "2024-01-18T00:00:00Z",
+    "notes": "Looking for luxury property, budget flexible"
+  }
+]
+

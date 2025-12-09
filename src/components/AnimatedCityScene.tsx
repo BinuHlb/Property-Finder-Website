@@ -54,7 +54,7 @@ export function AnimatedCityScene({ nightMode = false }: AnimatedCitySceneProps)
           x: 2,
           duration: 4.5 + index * 0.5,
           ease: "sine.inOut",
-          repeat: -1,
+        repeat: -1,
           yoyo: true,
           delay: index * 1.2,
         });
@@ -70,7 +70,7 @@ export function AnimatedCityScene({ nightMode = false }: AnimatedCitySceneProps)
           opacity: 0,
           duration: 3.5,
           ease: "power1.out",
-          repeat: -1,
+        repeat: -1,
           delay: index * 0.9,
         });
       }
@@ -162,7 +162,7 @@ export function AnimatedCityScene({ nightMode = false }: AnimatedCitySceneProps)
         ease: "none",
         repeat: -1,
         repeatDelay: 3,
-      });
+        });
     }
   }, []);
 
@@ -176,7 +176,7 @@ export function AnimatedCityScene({ nightMode = false }: AnimatedCitySceneProps)
     <div 
       className="relative w-full overflow-hidden"
       style={{ 
-        height: 'calc((100vh - 4rem) / 2)',
+        height: 'calc((90vh) / 1.5)',
         minHeight: '350px',
         width: '100%',
         backgroundColor: nightMode ? '#1E293B' : '#F5F7FA',
@@ -303,7 +303,7 @@ export function AnimatedCityScene({ nightMode = false }: AnimatedCitySceneProps)
         <circle cx="0" cy="0" r="3" fill="white" opacity="0.9" />
       </g>
 
-      </svg>
+    </svg>
     </div>
   );
 }

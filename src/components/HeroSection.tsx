@@ -24,20 +24,15 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
   const [bedrooms, setBedrooms] = useState("");
   const heroRef = useRef<HTMLDivElement>(null);
 
-  // Calculate and set height dynamically accounting for header
+  // Reset price range when listing type changes
   useEffect(() => {
-    const updateHeight = () => {
-      if (heroRef.current) {
-        // Get header height - 64px (4rem) on mobile, 80px (5rem) on desktop
-        const headerHeight = window.innerWidth >= 640 ? 80 : 64;
-        const height = window.innerHeight - headerHeight;
-        heroRef.current.style.height = `${height}px`;
-      }
-    };
+    setPriceRange("");
+  }, [listingType]);
 
-    updateHeight();
-    window.addEventListener('resize', updateHeight);
-    return () => window.removeEventListener('resize', updateHeight);
+  useEffect(() => {
+    if (heroRef.current) {
+      heroRef.current.style.height = '63vh';
+    }
   }, []);
 
   const handleSearch = () => {
@@ -54,7 +49,7 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
   return (
     <div 
       ref={heroRef}
-      className="relative overflow-hidden transition-all duration-700" 
+      className="relative  overflow-hidden  transition-all duration-700" 
       style={{ 
         background: darkMode 
           ? 'linear-gradient(to bottom, #0F172A 0%, #1E293B 100%)' 
@@ -69,7 +64,7 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
       {/* Content Layer - Title and Filter with Vertical Center Alignment */}
       <div className="relative z-10 w-full h-full flex items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-7xl mx-auto">
-          <div className="max-w-5xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto text-center" style={{ paddingTop: '110px' }}>
             {/* Badge */}
             <div className={`inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6 shadow-sm transition-colors duration-300 ${
               darkMode ? 'bg-slate-700 text-orange-300' : 'bg-white text-gray-700'
@@ -82,7 +77,7 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
             <h1 className={`text-4xl sm:text-5xl lg:text-6xl mb-6 leading-tight transition-colors duration-300 ${
               darkMode ? 'text-white' : 'text-gray-900'
             }`}>
-              praszo Maximally
+              Ari Maximally
             </h1>
             
             {/* Property Details */}
@@ -109,7 +104,10 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
               {/* Buy/Rent Toggle */}
               <div className="flex gap-2 mb-4 justify-start">
                 <button
-                  onClick={() => setListingType("rent")}
+                  onClick={() => {
+                    setListingType("rent");
+                    setPriceRange("");
+                  }}
                   className={`py-2 px-3 rounded-lg text-sm transition-all flex items-center gap-2 ${
                     listingType === "rent"
                       ? darkMode 
@@ -126,7 +124,10 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
                   Rent
                 </button>
                 <button
-                  onClick={() => setListingType("buy")}
+                  onClick={() => {
+                    setListingType("buy");
+                    setPriceRange("");
+                  }}
                   className={`py-2 px-3 rounded-lg text-sm transition-all flex items-center gap-2 ${
                     listingType === "buy"
                       ? darkMode 
@@ -216,12 +217,28 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
                         : 'bg-gray-50 text-gray-900 focus:bg-white'
                     }`}
                   >
-                    <option value="">Price Range</option>
-                    <option value="0-1000">$0 - $1,000</option>
-                    <option value="1000-2000">$1,000 - $2,000</option>
-                    <option value="2000-3000">$2,000 - $3,000</option>
-                    <option value="3000-5000">$3,000 - $5,000</option>
-                    <option value="5000+">$5,000+</option>
+                    <option value="">
+                      {listingType === "rent" ? "Monthly Rent" : "Purchase Price"}
+                    </option>
+                    {listingType === "rent" ? (
+                      <>
+                        <option value="0-1000">$0 - $1,000</option>
+                        <option value="1000-2000">$1,000 - $2,000</option>
+                        <option value="2000-3000">$2,000 - $3,000</option>
+                        <option value="3000-5000">$3,000 - $5,000</option>
+                        <option value="5000-7000">$5,000 - $7,000</option>
+                        <option value="7000+">$7,000+</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="0-200000">$0 - $200K</option>
+                        <option value="200000-400000">$200K - $400K</option>
+                        <option value="400000-600000">$400K - $600K</option>
+                        <option value="600000-800000">$600K - $800K</option>
+                        <option value="800000-1000000">$800K - $1M</option>
+                        <option value="1000000+">$1M+</option>
+                      </>
+                    )}
                   </select>
                 </div>
 
@@ -235,7 +252,9 @@ export function HeroSection({ onSearch, darkMode }: HeroSectionProps) {
                   }`}
                 >
                   <Search className="w-5 h-5" />
-                  <span>Search Properties</span>
+                  <span>
+                    {listingType === "rent" ? "Search for Rent" : "Search for Sale"}
+                  </span>
                 </button>
               </div>
             </div>

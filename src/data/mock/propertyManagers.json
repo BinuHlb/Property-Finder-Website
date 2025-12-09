@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pm-001",
+    "name": "Robert Chen",
+    "email": "robert.chen@propertymgmt.com",
+    "phone": "+1-555-1001",
+    "company": "Metro Property Management",
+    "propertiesManaged": [
+      "prop-001",
+      "prop-002",
+      "prop-006",
+      "prop-009",
+      "prop-014",
+      "prop-016",
+      "prop-018"
+    ]
+  },
+  {
+    "id": "pm-002",
+    "name": "Maria Rodriguez",
+    "email": "maria.rodriguez@propertymgmt.com",
+    "phone": "+1-555-1002",
+    "company": "Elite Real Estate Services",
+    "propertiesManaged": [
+      "prop-003",
+      "prop-004",
+      "prop-007",
+      "prop-011",
+      "prop-012",
+      "prop-017",
+      "prop-019"
+    ]
+  },
+  {
+    "id": "pm-003",
+    "name": "James Wilson",
+    "email": "james.wilson@propertymgmt.com",
+    "phone": "+1-555-1003",
+    "company": "Luxury Property Group",
+    "propertiesManaged": [
+      "prop-005",
+      "prop-008",
+      "prop-010",
+      "prop-013",
+      "prop-015",
+      "prop-020"
+    ]
+  }
+]
+
